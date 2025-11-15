@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Record Manager</title>
+<style>
+ body { font-family: Arial, sans-serif; padding: 20px; background: #f1f1f1; }
+ .container { max-width: 900px; margin: auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+ input, button { padding:10px; margin:5px 0; width:100%; }
+ table { width:100%; border-collapse:collapse; margin-top:20px; }
+ th, td { border:1px solid #ccc; padding:10px; text-align:left; }
+ tr.low { background:#ffb3b3; }
+ .row { display:flex; gap:20px; }
+ .half { flex:1; }
+ .dashboard-box { background:#e8f4ff; padding:15px; border-radius:8px; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h2>Student Record Manager</h2>
+
+<div class="row">
+<div class="half">
+<label>Name:</label>
+<input type="text" id="name">
+
+<label>Email:</label>
+<input type="text" id="email">
+
+<label>Marks:</label>
+<input type="number" id="marks">
+
+<p id="msg" style="color:red;"></p>
+<button onclick="addOrUpdateStudent()" id="submitBtn">Add Student</button>
+</div>
+
+<div class="half">
+<h3>Search Student</h3>
+<input type="text" id="search" placeholder="Search by name..." onkeyup="searchStudent()">
+
+<h3>Dashboard</h3>
+<div class="dashboard-box">
+<p>Total Students: <span id="totalStd">0</span></p>
+<p>Average Marks: <span id="avgMarks">0</span></p>
+<p>Highest Marks: <span id="highMarks">0</span></p>
+</div>
+</div>
+</div>
+
+<h3>Student List</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Marks</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+
+<br>
+<button onclick="loadExternalJSON()">Load External JSON</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
